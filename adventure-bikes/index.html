@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adventure Bikes India - 250cc to 900cc Comparison (Bangalore)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>Adventure Bikes India</h1>
+            <p class="hero-subtitle">250cc to 900cc — Bangalore On-Road Price Comparison 2025-26</p>
+            <p class="hero-desc">A comprehensive guide to help you pick the right adventure motorcycle</p>
+        </div>
+    </header>
+
+    <nav class="sticky-nav">
+        <div class="nav-inner">
+            <div class="filter-group">
+                <label>Category:</label>
+                <select id="categoryFilter">
+                    <option value="all">All Categories</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>Brand:</label>
+                <select id="brandFilter">
+                    <option value="all">All Brands</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>Budget:</label>
+                <select id="budgetFilter">
+                    <option value="all">Any Budget</option>
+                    <option value="0-250000">Under ₹2.5L</option>
+                    <option value="250000-400000">₹2.5L - ₹4L</option>
+                    <option value="400000-700000">₹4L - ₹7L</option>
+                    <option value="700000-1200000">₹7L - ₹12L</option>
+                    <option value="1200000-9999999">Above ₹12L</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>Sort:</label>
+                <select id="sortFilter">
+                    <option value="rank">Best Buy Rank</option>
+                    <option value="price-low">Price: Low to High</option>
+                    <option value="price-high">Price: High to Low</option>
+                    <option value="power">Power (bhp)</option>
+                    <option value="weight">Weight (Lightest)</option>
+                    <option value="score">Overall Score</option>
+                </select>
+            </div>
+            <button class="compare-btn" id="compareBtn" disabled>Compare (0)</button>
+        </div>
+    </nav>
+
+    <main>
+        <section class="stats-bar">
+            <div class="stat-item">
+                <span class="stat-number" id="totalBikes">0</span>
+                <span class="stat-label">Bikes Listed</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" id="totalBrands">0</span>
+                <span class="stat-label">Brands</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">₹1.62L</span>
+                <span class="stat-label">Cheapest (Ex-showroom)</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">₹18.85L</span>
+                <span class="stat-label">Most Expensive</span>
+            </div>
+        </section>
+
+        <section class="bikes-grid" id="bikesGrid">
+            <!-- Bike cards will be injected here -->
+        </section>
+
+        <!-- Comparison Modal -->
+        <div class="modal-overlay" id="compareModal">
+            <div class="modal-content">
+                <button class="modal-close" id="closeModal">&times;</button>
+                <h2>Bike Comparison</h2>
+                <div class="comparison-table-wrapper" id="comparisonTable">
+                </div>
+            </div>
+        </div>
+
+        <!-- Detail Modal -->
+        <div class="modal-overlay" id="detailModal">
+            <div class="modal-content detail-modal">
+                <button class="modal-close" id="closeDetailModal">&times;</button>
+                <div id="detailContent"></div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>Data compiled for Bangalore on-road prices (approx). Prices may vary. Always verify with dealer.</p>
+        <p>Last updated: June 2025</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
