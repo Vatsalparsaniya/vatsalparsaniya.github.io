@@ -12,10 +12,12 @@ html, body {
 
 body {
   min-height: 100dvh;
+  min-height: -webkit-fill-available;
   background: #0a0a0f;
   font-family: 'Space Grotesk', sans-serif;
   color: #f0e6f6;
   -webkit-tap-highlight-color: transparent;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
 }
 
 /* ── Background canvas ── */
@@ -35,11 +37,14 @@ body {
   justify-content: center;
   z-index: 1;
   padding: clamp(1.5rem, 5vw, 3rem);
+  padding-bottom: calc(clamp(1.5rem, 5vw, 3rem) + env(safe-area-inset-bottom));
   opacity: 0;
   transform: translateY(40px) scale(0.95);
   pointer-events: none;
   transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1),
               transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .screen.active {
@@ -120,6 +125,22 @@ body {
   min-height: 1.5em;
 }
 
+.typewriter::after {
+  content: '|';
+  animation: blink 0.8s step-end infinite;
+  color: #a78bfa;
+  font-weight: 300;
+}
+
+.typewriter.done::after {
+  display: none;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
 /* ── Counter box ── */
 .counter-box {
   display: flex;
@@ -163,6 +184,8 @@ body {
 
 .delay-1 { animation-delay: 0.4s; }
 .delay-2 { animation-delay: 0.8s; }
+.delay-3 { animation-delay: 1.2s; }
+.delay-4 { animation-delay: 1.6s; }
 
 @keyframes fadeInUp {
   from { opacity: 0; transform: translateY(15px); }
@@ -185,7 +208,7 @@ body {
   backdrop-filter: blur(10px);
   opacity: 0;
   animation: fadeInUp 0.6s ease forwards;
-  animation-delay: 1.5s;
+  animation-delay: 2s;
 }
 
 .next-btn:hover, .next-btn:active {
@@ -341,6 +364,7 @@ body {
 .plan-line:nth-child(2) { animation-delay: 0.6s; }
 .plan-line:nth-child(3) { animation-delay: 0.9s; }
 .plan-line:nth-child(4) { animation-delay: 1.2s; }
+.plan-line:nth-child(5) { animation-delay: 1.5s; }
 
 .countdown-text {
   font-size: clamp(1rem, 3vw, 1.2rem);
@@ -381,11 +405,26 @@ body {
 }
 
 /* ── Mobile adjustments ── */
-@media (max-height: 600px) {
-  .content { padding: 0.5rem; }
+@media (max-height: 700px) {
+  .screen { align-items: flex-start; padding-top: 1.5rem; padding-bottom: calc(1.5rem + env(safe-area-inset-bottom)); }
+  .content { padding: 0.5rem; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: calc(100dvh - 3rem); }
   .emoji-bounce { font-size: 2.5rem; margin-bottom: 0.5rem; }
   .counter-box { margin-bottom: 1rem; }
   .big-number { font-size: 4rem; }
+  .soft-heading { margin-bottom: 0.8rem; font-size: clamp(1.3rem, 4vw, 1.8rem); }
+  .fade-line { margin-bottom: 0.4rem; font-size: clamp(0.85rem, 2.5vw, 1rem); }
+  .next-btn { margin-top: 1.2rem; }
+  .plan-card { padding: 1rem; }
+  .plan-line { padding: 0.35rem 0; font-size: clamp(0.85rem, 2.5vw, 1rem); }
+  .celebration-title { font-size: clamp(1.8rem, 7vw, 2.5rem); margin-bottom: 1.2rem; }
+}
+
+@media (max-height: 500px) {
+  .emoji-bounce { font-size: 2rem; margin-bottom: 0.3rem; }
+  .glitch-text { font-size: 2rem; margin-bottom: 0.8rem; }
+  .big-number { font-size: 3rem; }
+  .big-question { font-size: clamp(1.5rem, 5vw, 2rem); }
+  .sub-q { margin-bottom: 1rem; }
 }
 
 /* ── Dark scrollbar ── */

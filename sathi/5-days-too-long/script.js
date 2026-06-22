@@ -53,17 +53,18 @@ function animateBg() {
     p.update();
     p.draw();
   });
-  // Draw connections
+  // Draw connections (reduced distance on mobile)
+  const connDist = window.innerWidth < 768 ? 80 : 120;
   for (let i = 0; i < particles.length; i++) {
     for (let j = i + 1; j < particles.length; j++) {
       const dx = particles[i].x - particles[j].x;
       const dy = particles[i].y - particles[j].y;
       const dist = Math.sqrt(dx * dx + dy * dy);
-      if (dist < 120) {
+      if (dist < connDist) {
         bgCtx.beginPath();
         bgCtx.moveTo(particles[i].x, particles[i].y);
         bgCtx.lineTo(particles[j].x, particles[j].y);
-        bgCtx.strokeStyle = `rgba(168, 85, 247, ${0.1 * (1 - dist / 120)})`;
+        bgCtx.strokeStyle = `rgba(168, 85, 247, ${0.1 * (1 - dist / connDist)})`;
         bgCtx.lineWidth = 0.5;
         bgCtx.stroke();
       }
@@ -76,15 +77,20 @@ animateBg();
 // ── Screen transitions ──
 const screens = document.querySelectorAll('.screen');
 let currentScreen = 0;
+let isTransitioning = false;
 
 function goToScreen(index) {
+  if (isTransitioning) return;
+  isTransitioning = true;
+
   screens[currentScreen].classList.remove('active');
   screens[currentScreen].classList.add('exit-up');
   
   setTimeout(() => {
     screens[index].classList.add('active');
     currentScreen = index;
-  }, 300);
+    isTransitioning = false;
+  }, 350);
 }
 
 // Navigation buttons
@@ -114,9 +120,10 @@ function handleNo(e) {
   if (noAttempts <= 3) {
     // Button runs away
     btnNo.classList.add('running');
-    const padding = 20;
+    const padding = 30;
+    const safeBottom = 40; // avoid home indicator area on iPhones
     const maxX = window.innerWidth - btnNo.offsetWidth - padding;
-    const maxY = window.innerHeight - btnNo.offsetHeight - padding;
+    const maxY = window.innerHeight - btnNo.offsetHeight - padding - safeBottom;
     btnNo.style.left = Math.max(padding, Math.random() * maxX) + 'px';
     btnNo.style.top = Math.max(padding, Math.random() * maxY) + 'px';
     noCounterText.textContent = noResponses[noAttempts - 1];
@@ -124,9 +131,10 @@ function handleNo(e) {
     // Button gets smaller
     const scale = 1 - (noAttempts - 3) * 0.3;
     btnNo.style.transform = `scale(${scale})`;
-    const padding = 20;
+    const padding = 30;
+    const safeBottom = 40;
     const maxX = window.innerWidth - btnNo.offsetWidth - padding;
-    const maxY = window.innerHeight - btnNo.offsetHeight - padding;
+    const maxY = window.innerHeight - btnNo.offsetHeight - padding - safeBottom;
     btnNo.style.left = Math.max(padding, Math.random() * maxX) + 'px';
     btnNo.style.top = Math.max(padding, Math.random() * maxY) + 'px';
     noCounterText.textContent = noResponses[Math.min(noAttempts - 1, noResponses.length - 1)];
@@ -145,10 +153,20 @@ function handleNo(e) {
 }
 
 // Desktop hover + click
-btnNo.addEventListener('mouseenter', handleNo);
-btnNo.addEventListener('click', handleNo);
-// Mobile touch
-btnNo.addEventListener('touchstart', handleNo, { passive: false });
+const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+
+if (!isTouchDevice) {
+  btnNo.addEventListener('mouseenter', handleNo);
+  btnNo.addEventListener('click', (e) => {
+    handleNo(e);
+  });
+} else {
+  // Mobile: only use touchstart to avoid double-fire
+  btnNo.addEventListener('touchstart', (e) => {
+    e.preventDefault();
+    handleNo(e);
+  }, { passive: false });
+}
 
 // ── YES button — launch celebration ──
 btnYes.addEventListener('click', () => {
@@ -307,6 +325,8 @@ setTimeout(() => {
       charIndex++;
     } else {
       clearInterval(typeInterval);
+      // Remove blinking cursor after typing done
+      setTimeout(() => typeEl.classList.add('done'), 600);
     }
   }, 40);
 }, 800);

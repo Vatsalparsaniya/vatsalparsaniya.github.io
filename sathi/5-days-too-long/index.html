@@ -8,6 +8,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Prevent FOUT — hide until fonts loaded */
+    body { opacity: 0; transition: opacity 0.3s ease; }
+    body.loaded { opacity: 1; }
+  </style>
 </head>
 <body>
   <!-- Background particles -->
@@ -40,12 +45,14 @@
   <!-- SCREEN 3: Care + the ask -->
   <div class="screen" id="screen-3">
     <div class="content">
-      <div class="emoji-bounce">🩹</div>
-      <h2 class="soft-heading">I know you're still healing...</h2>
-      <p class="fade-line">And I know you've been so brave 💪</p>
-      <p class="fade-line delay-1">But tonight... we both deserve something special ✨</p>
-      <p class="fade-line delay-2">No running around. Just us. Good food. Your favorite dessert. 🍰</p>
-      <button class="next-btn" id="next-3">hmm... go on 👀✨</button>
+      <div class="emoji-bounce">💪</div>
+      <h2 class="soft-heading">You've been SO brave...</h2>
+      <p class="fade-line">Surgery? Handled like a queen 👑</p>
+      <p class="fade-line delay-1">And now you're out here eating healthy, building routines...</p>
+      <p class="fade-line delay-2">I'm so proud of you, seriously 🥹</p>
+      <p class="fade-line delay-3">So tonight — let me take you somewhere that matches your energy ✨</p>
+      <p class="fade-line delay-4">No junk. Just clean, yummy food for my healthy girl 🥗🍲</p>
+      <button class="next-btn" id="next-3">okay I'm listening... 👀✨</button>
     </div>
   </div>
 
@@ -54,7 +61,7 @@
     <div class="content">
       <div class="question-wrapper">
         <h1 class="big-question">Tonight.<br>You & Me.<br>A proper date? 🌙</h1>
-        <p class="sub-q">( I'll handle everything, you just show up looking cute — which you always do anyway 😏 )</p>
+        <p class="sub-q">( I'll find us a healthy spot with great vibes — you just show up looking cute, which you always do anyway 😏 )</p>
       </div>
       <div class="button-area">
         <button class="btn-yes pulse-btn" id="btn-yes">Yes please! 💕</button>
@@ -72,15 +79,22 @@
       <h1 class="celebration-title">LET'S GOOO 🎉💕</h1>
       <div class="plan-card">
         <p class="plan-line">📍 I'll pick you up</p>
-        <p class="plan-line">🕖 Evening time</p>
-        <p class="plan-line">👗 Wear something comfy & cute</p>
-        <p class="plan-line">🍽️ Leave the rest to me</p>
+        <p class="plan-line">🕰️ Whenever you're comfortable</p>
+        <p class="plan-line">🥗 Healthy restaurant — no junk tonight!</p>
+        <p class="plan-line">💕 Just us, good vibes, clean food</p>
       </div>
       <p class="countdown-text">Can't wait to see you tonight 🥹</p>
       <p class="signed">— Your Vatsal 💌</p>
     </div>
   </div>
 
+  <script>
+    // Show body once fonts are ready (or after 2s fallback)
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => document.body.classList.add('loaded'));
+    }
+    setTimeout(() => document.body.classList.add('loaded'), 2000);
+  </script>
   <script src="script.js"></script>
 </body>
 </html>
