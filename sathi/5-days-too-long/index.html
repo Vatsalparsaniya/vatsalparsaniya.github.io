@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>5 Days Too Long 💫</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Background particles -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- SCREEN 1: The buildup -->
+  <div class="screen active" id="screen-1">
+    <div class="content">
+      <div class="emoji-bounce">✈️</div>
+      <h1 class="glitch-text">I'm back.</h1>
+      <p class="typewriter" id="type-1">But something was missing the whole trip...</p>
+      <button class="next-btn" id="next-1">what? 👀</button>
+    </div>
+  </div>
+
+  <!-- SCREEN 2: The reveal -->
+  <div class="screen" id="screen-2">
+    <div class="content">
+      <div class="counter-box">
+        <span class="big-number" id="day-counter">5</span>
+        <span class="counter-label">days without you</span>
+      </div>
+      <p class="fade-line">That's 120 hours of not seeing your face 🥺</p>
+      <p class="fade-line delay-1">7,200 minutes of missing your laugh</p>
+      <p class="fade-line delay-2">Too. Many. Seconds. 💔</p>
+      <button class="next-btn" id="next-2">okay but why are you telling me this... 🤔</button>
+    </div>
+  </div>
+
+  <!-- SCREEN 3: Care + the ask -->
+  <div class="screen" id="screen-3">
+    <div class="content">
+      <div class="emoji-bounce">🩹</div>
+      <h2 class="soft-heading">I know you're still healing...</h2>
+      <p class="fade-line">And I know you've been so brave 💪</p>
+      <p class="fade-line delay-1">But tonight... we both deserve something special ✨</p>
+      <p class="fade-line delay-2">No running around. Just us. Good food. Your favorite dessert. 🍰</p>
+      <button class="next-btn" id="next-3">hmm... go on 👀✨</button>
+    </div>
+  </div>
+
+  <!-- SCREEN 4: The BIG question -->
+  <div class="screen" id="screen-4">
+    <div class="content">
+      <div class="question-wrapper">
+        <h1 class="big-question">Tonight.<br>You & Me.<br>A proper date? 🌙</h1>
+        <p class="sub-q">( I'll handle everything, you just show up looking cute — which you always do anyway 😏 )</p>
+      </div>
+      <div class="button-area">
+        <button class="btn-yes pulse-btn" id="btn-yes">Yes please! 💕</button>
+        <button class="btn-no" id="btn-no">Nah, I'm good 😴</button>
+      </div>
+      <p class="tiny-text" id="no-counter-text"></p>
+    </div>
+  </div>
+
+  <!-- SCREEN 5: YES celebration -->
+  <div class="screen" id="screen-5">
+    <canvas id="confetti-canvas"></canvas>
+    <div class="content celebration-content">
+      <div class="yes-emoji-burst" id="emoji-burst"></div>
+      <h1 class="celebration-title">LET'S GOOO 🎉💕</h1>
+      <div class="plan-card">
+        <p class="plan-line">📍 I'll pick you up</p>
+        <p class="plan-line">🕖 Evening time</p>
+        <p class="plan-line">👗 Wear something comfy & cute</p>
+        <p class="plan-line">🍽️ Leave the rest to me</p>
+      </div>
+      <p class="countdown-text">Can't wait to see you tonight 🥹</p>
+      <p class="signed">— Your Vatsal 💌</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
